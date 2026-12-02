@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello World</title>
+    <style>
+        h1 {
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="heading">Hello, world!</h1>
+    <button id="btnWithText">Click Me</button>
+    <button id="btnReset">Reset</button>
+
+    <script>
+        let heading = document.getElementById("heading");
+        let btnWithText = document.getElementById("btnWithText");
+        let btnReset = document.getElementById("btnReset");
+        btnWithText.addEventListener("click", function() {
+            heading.textContent = "Change text!";
+        });
+
+        btnReset.addEventListener("mouseover", function() {
+            heading.textContent = "Hello, world!";
+        });
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+  <body>
+    <ul id="nav"></ul>
+    <script>
+      let links = ["Home", "About", "Contact"]; //creates an array
+      let nav = document.getElementById("nav"); //gets the ul element
+      for (let i = 0; i < links.length; i++) {
+        let li = document.createElement("li");
+        li.textContent = links[i]; //links[0] links [1]
+        nav.appendChild(li);
+      }
+      //Loop creates block-scoped variable i with initial value of 0.
+      //The loop continues as long as i is less than the length of the links array.
+      //In each iteration, a new list item is created and added to the navigation menu.
+    </script>
+  </body>
+</html>

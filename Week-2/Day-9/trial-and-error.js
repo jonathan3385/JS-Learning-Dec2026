@@ -1,50 +1,21 @@
-/*
+// Day 9 — object methods and arrow functions, corrected.
 
 const person = {
-name: "Alex",
-greet: function () {
-console.log("Hi, " + this.title + this.name);
-},
-title: "Mr. "
+  name: "Alex",
+  greet: function () {
+    console.log("Hi, " + this.name);
+  },
 };
 
-person.greet(); //Hi, Alex
-*/
+// Call the method outside the object declaration.
+person.greet(); // Hi, Alex
 
-
-const person = {
-    name: "Alex",
-    greet: () => {
-        console.log("Hi, " + this.name);
-    }
-    greet();
-};
-
-/*
-
-const person
-    objects
-  ---->  Name         Values || this.
-         ------>> "Alex"
-            
-         greet
-         ----> arrow function =>
-                        =====>>>>
-                                console.log //Prints out whatever we tell it to.
-                                ------>
-                                          string = "Alex"
-
-                                          this.name || person.name (Do not use)
-
-                                          undefined
-
-                                          */
-
+// Arrow functions do not bind their own this.
+// Use a regular function or method shorthand when this must refer to person.
 
 const numbers = [1, 2, 3, 4, 5, 6];
-
 const evenNumbers = numbers.filter((number) => number % 2 === 0);
-
 const oddNumbers = numbers.filter((number) => number % 2 !== 0);
 
-
+console.log(evenNumbers); // [2, 4, 6]
+console.log(oddNumbers); // [1, 3, 5]

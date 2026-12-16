@@ -7,10 +7,20 @@
 // PURPOSE: Store project records as objects with consistent property names.
 const projects = [
   { name: "Portfolio", category: "frontend", complete: true, hours: 12 },
-  { name: "Financial Buddy", category: "fullstack", complete: false, hours: 30 },
+  {
+    name: "Financial Buddy",
+    category: "fullstack",
+    complete: false,
+    hours: 30,
+  },
   { name: "API Service", category: "backend", complete: true, hours: 18 },
-  { name: "Learning Platform", category: "frontend", complete: false, hours: 45 },
-  { name: "Cloud Dashboard", category: "fullstack", complete: true, hours: 24 }
+  {
+    name: "Learning Platform",
+    category: "frontend",
+    complete: false,
+    hours: 45,
+  },
+  { name: "Cloud Dashboard", category: "fullstack", complete: true, hours: 24 },
 ];
 
 // LOGIC: Each object represents one project. The consistent fields let the same callback inspect every project.
@@ -18,7 +28,9 @@ console.table(projects);
 
 // PURPOSE: Print a numbered summary of every project.
 projects.forEach(function (project, index) {
-  console.log(`${index + 1}. ${project.name} | ${project.category} | Complete: ${project.complete}`);
+  console.log(
+    `${index + 1}. ${project.name} | ${project.category} | Complete: ${project.complete}`,
+  );
 });
 
 // LOGIC: forEach() performs an action for each project. It does not create a new array of callback results.
@@ -66,7 +78,12 @@ console.table(quickCompletedProjects);
 
 // PURPOSE: Show how inspecting object properties can reveal a spelling mistake.
 projects.forEach(function (project) {
-  console.log("Property inspection:", project.name, project.category, project.catagory);
+  console.log(
+    "Property inspection:",
+    project.name,
+    project.category,
+    project.catagory,
+  );
 });
 
 // LOGIC: category exists, but catagory does not. A misspelled property name evaluates to undefined.
@@ -75,14 +92,14 @@ projects.forEach(function (project) {
 function getIncompleteFrontendProjectNames(projectList) {
   return projectList
     .filter(function (project) {
-      return project.complete === true && project.catagory === "frontend";
+      return project.complete === false && project.category === "frontend";
     })
     .map(function (project) {
       return project.name;
     });
 }
 
-// LOGIC: STUDENT CHALLENGE — there are two bugs. Incomplete projects should have complete === false, and the property is category, not catagory.
+// LOGIC: Both student-challenge bugs fixed: incomplete projects have complete === false, and the property is category.
 
 // PURPOSE: Run the challenge and compare the actual result with the requirement.
 console.log("\nCHALLENGE");
@@ -102,3 +119,16 @@ console.log("E. Explain why forEach() is suitable for task C.");
 console.log("F. Explain both bugs in getIncompleteFrontendProjectNames().");
 
 // LOGIC: The tasks move from selecting data, to transforming data, to choosing a method based on the requirement.
+
+// Completed student tasks A–F.
+const backendProjects = projects.filter(
+  (project) => project.category === "backend",
+);
+console.table(backendProjects);
+const backendNames = backendProjects.map((project) => project.name);
+console.log(backendNames);
+backendNames.forEach((name) => console.log("Backend project: " + name));
+const under25Hours = projects.filter((project) => project.hours < 25);
+console.table(under25Hours);
+// E: forEach performs an action for each item; we do not need a transformed array.
+// F: complete must be false, and category was misspelled as catagory.

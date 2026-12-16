@@ -1,105 +1,72 @@
-# Arrow Functions
-
----
-
-## What is an Arrow Function?
-
-An arrow function is a shorter way to write a function in JavaScript. It was introduced in ES6 and is commonly used when writing modern JavaScript code.
-
-Arrow functions are especially helpful when you want to write simple, readable code for things like:
-
-- Array methods
-- Event handlers
-- Short callback functions
-- Quick calculations
-
-Instead of writing a full function declaration, you can write a shorter version using `=>`.
-
-### Traditional Function
-
-``` javascript
-function add(a, b) {
-    return a + b;
-}
-
-console.log(add(2, 3)); //5
-```
-
-### Arrow Function
-
-``` javascript
-const add = (a, b) => {
-    return a + b;
+// A single object.
+const student = {
+name: "Alex",
+age: 22,
+course: "JavaScript"
 };
 
-console.log(add(2, 3)); //5
-
-/* 
-    Some Differences are:
-    1. function is replaces by const name = ....
-    2. The function body is written after the => is placed.
-    3. Some people feel that this is a often shorter and easier way to read the code. (Personal Opinions of Devs.)
-*/
-```
-### Attempting to reassign the Arrow Function after being declared a "Const"
-
-```javascript
-let add = (x - 3);
-
-// Using the const prior, blocks any attempt for reassignment, verify code with (testing) in console.log/ Terminal
-```
-
-```
-
-## Why use Arrow Functions?
-
-Arrow functions are useful because they: 
-
-- reduce code length
-- make callback functions easier to read
-- Work well with array methods
-- Keep code cleaner for simple logic
-
-However, they are not always a perfect replacement for regular functions. One important difference is that arrow functions do not bind their own `this` value the same way normal functions do.\
-
-This means arrow functions are often used in:
-
-- event listeners
-- array callbacks
-- utility functions
-- small reusable operations
-
-Regular functions are still useful when you need their own `this` value or more complex behavior.
-
-```
-
-## Basic Arrow Function Syntax 
-
-The general format is:
-
-```javascript
-const functionName = (parameter1, parameter2) => {
-    return result;
-}
-```
-
-If the function only has one expression, you can make it even shorter:
-
-```javascript 
-const double = number => number * 2;
-
-console.log(double(5)); // 10
-```
-
-This is called an implicit return. The value after the arrow is automatically returned.
-
-### Example
-
-``` javascript
-const greet = () => {
-    console.log("Hello");
+const studentProfile = {
+firstName: "Alex",
+lastName: "Smith",
+age: 22,
+course: "JavaScript",
+version: "Full-Stack",
+completedCourses: ["HTML / CSS"],
+nextCourses: ["React", "MySQL", "Python", "GPT"]
 };
 
-greet();
-```
+// Available course and stack values.
+const allCourses = ["HTML / CSS", "JavaScript", "React", "MySQL", "Python", "GPT"];
+const allVersions = ["Front-end", "Back-end", "Full-Stack", "DevOps", "SecDevOps", "Cyber"];
 
+// An array of student objects, with consistent property names.
+const sampleStudents = [
+{
+first: "Alex",
+last: "Smith",
+age: 22,
+course: allCourses[1],
+version: allVersions[2],
+completedCourses: [allCourses[0]],
+nextCourses: allCourses.slice(2)
+},
+{
+first: "Taylor",
+last: "Chen",
+age: 19,
+course: allCourses[0],
+version: allVersions[5],
+completedCourses: [],
+nextCourses: allCourses.slice(1)
+}
+];
+
+// Access the first and second objects by array index.
+console.log(sampleStudents[0].first);
+console.log("Hello, " + sampleStudents[0].first + " " + sampleStudents[0].last);
+console.log("Hello, " + sampleStudents[1].first + " " + sampleStudents[1].last);
+console.log(sampleStudents[1].completedCourses);
+
+sampleStudents.forEach(s => {
+console.log(`${s.first} (${s.version}) is currently in ${s.course}. Next up: ${s.nextCourses[0] || "Graduation!"}`);
+});
+
+// Dot and bracket notation.
+console.log(student.name);
+console.log(student["name"]);
+console.log(studentProfile.firstName);
+
+// A separate object array with name and level fields.
+const students = [
+{ name: "Alex", level: "Beginner" },
+{ name: "Sam", level: "Intermediate" },
+{ name: "Jordan", level: "Advanced" }
+];
+
+console.log(students[0].name);
+
+students.forEach(student => {
+console.log(student);
+console.log(student.name);
+console.log(student.level);
+});
